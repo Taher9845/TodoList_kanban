@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(14, 165, 233, 0.85);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+.card-focus {
+  transition: box-shadow 120ms ease, transform 120ms ease;
+}
+
+.card-focus:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.kanban-board-scroll {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kanban-column {
+  scroll-snap-align: start;
+}
+
+.column-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95); 
+  backdrop-filter: blur(4px);
+}
+
+.drop-placeholder {
+  height: 120px;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.06), rgba(14, 165, 233, 0.03));
+  border: 1px dashed rgba(14, 165, 233, 0.18);
+  margin: 8px 0;
+}
+
+html,
+body,
+#root,
+#app {
+  font-size: 100%;
+}
+
+:root {
+  --focus-ring: 2px solid #0ea5e9;
+}
+
+*:focus-visible:not([data-task-id]) {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.kanban-column,
+.kanban-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+[data-task-id] {
+  outline: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+[data-task-id]:focus,
+[data-task-id]:focus-visible,
+[data-task-id]:focus-within,
+[data-task-id]:active {
+  outline: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+[data-task-id]:hover {
+  outline: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06) !important;
+}
+
+[data-task-id][draggable="true"] {
+  outline: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+[data-task-id][draggable="true"]:focus,
+[data-task-id][draggable="true"]:focus-visible {
+  outline: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+.select-none {
+  user-select: none !important;
+}
